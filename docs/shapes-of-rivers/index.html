@@ -137,6 +137,14 @@ input[type=text]:focus { border-bottom-color:var(--accent); outline:0; }
 #cmp .ch h3 { margin:0; font-size:15px; letter-spacing:.04em; text-transform:uppercase; }
 #cmp .ch span { color:var(--muted); font-size:12.5px; flex:1; }
 #cmp .ch button { border:1px solid var(--line); background:none; color:var(--ink); border-radius:99px; width:30px; height:30px; font-size:18px; cursor:pointer; }
+@media (max-width:720px) {
+  #cmp { right:8px; bottom:8px; width:calc(100vw - 16px); max-height:84vh; padding:10px 12px; }
+  #cmp .ch { flex-wrap:wrap; align-items:center; row-gap:4px; }
+  #cmp .ch h3 { flex:1 1 0; min-width:0; font-size:13.5px; }
+  #cmp .ch button { width:34px; height:34px; }
+  #cmp .ch span { order:3; flex:1 0 100%; font-size:12px; }
+  #cmp .cc h4 { font-size:15px; }
+}
 #cmp .cols { flex:1 0 auto; min-height:min(300px,46vh); display:grid; gap:14px; }
 #cmp #cmpm { align-self:flex-start; margin-top:6px; flex:none; border-color:rgba(143,176,214,.18); padding:1px; gap:1px; }
 #cmp #cmpm button { font-size:11px; padding:3px 8px; font-weight:400; color:rgba(143,176,214,.7); }
