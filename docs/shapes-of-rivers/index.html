@@ -577,7 +577,7 @@ function refit() {                                    // after a filter change, 
   if (reduce) { V = toV; kick(); return; }
   anim = { t0: performance.now(), dur: 700, fromP: { ...P }, toP: to, fromV: V, toV, fromGeo: Float64Array.from(GEO), toGeo: geoTarget() }; kick();
 }
-const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const ease = u => 0.5 - 0.5 * Math.cos(Math.PI * u);   // sine in-out: starts moving at once and settles gently (the old cubic stood still for the first quarter and then rushed)
 
 /* ---------- drawing ---------- */
 const alphaOf = r => Math.min(1, 2.8 * (0.07 + 0.25 * r) * opts.op * (1 + 1.8 * (1 - P.A)));
