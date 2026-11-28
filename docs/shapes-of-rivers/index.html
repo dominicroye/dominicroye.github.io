@@ -448,10 +448,12 @@ const t = k => TXT[lang][k];
     let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8), y = r.bottom + 8; if (y + h > innerHeight - 8) y = r.top - h - 8;
     u.style.left = x + "px"; u.style.top = y + "px"; };
   const hide = () => { u.style.display = "none"; clearTimeout(tm); };
-  document.addEventListener("mouseover", e => { const el = e.target.closest("[data-t]"); if (el) show(el); else hide(); });
-  document.addEventListener("focusin", e => { const el = e.target.closest("[data-t]"); if (el) show(el); });
+  const touch = () => matchMedia("(hover:none)").matches;   // on touch screens the emulated mouseover/focus would leave the tip stuck: only a tap shows it, briefly
+  document.addEventListener("mouseover", e => { if (touch()) return; const el = e.target.closest("[data-t]"); if (el) show(el); else hide(); });
+  document.addEventListener("focusin", e => { if (touch()) return; const el = e.target.closest("[data-t]"); if (el) show(el); });
   document.addEventListener("focusout", hide);
-  document.addEventListener("click", e => { const el = e.target.closest("[data-t]"); if (el && matchMedia("(hover:none)").matches) { show(el); clearTimeout(tm); tm = setTimeout(hide, 3500); } });
+  document.addEventListener("click", e => { const el = e.target.closest("[data-t]"); if (el && touch()) { show(el); clearTimeout(tm); tm = setTimeout(hide, 2200); } });
+  document.addEventListener("pointerdown", e => { if (touch() && !e.target.closest("[data-t]")) hide(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
   window.addEventListener("scroll", hide, true);
 })();
