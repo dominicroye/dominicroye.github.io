@@ -105,6 +105,11 @@ input[type=text]::placeholder { color:rgba(143,176,214,.6); }
 input[type=text]:focus { border-bottom-color:var(--accent); outline:0; }
 .chips { display:flex; flex-wrap:wrap; gap:4px 6px; }
 .chip { border:0; background:none; color:var(--muted); font:inherit; padding:3px 8px; border-radius:99px; cursor:pointer; text-decoration:line-through; text-decoration-color:transparent; }
+.dgchips { display:flex; flex-wrap:wrap; gap:5px; }
+.dgchips[hidden] { display:none; }
+.dgchips .chip { display:inline-flex; align-items:center; gap:5px; padding:2px 8px; }
+.dgchips .chip i { width:8px; height:8px; border-radius:50%; background:var(--c); opacity:.45; }
+.dgchips .chip[aria-pressed="true"] i { opacity:1; }
 .chip[aria-pressed="true"] { color:var(--ink); background:rgba(143,176,214,.16); }
 .chip[aria-pressed="false"] { opacity:.55; }
 .pins { display:flex; flex-wrap:wrap; gap:6px; }
@@ -118,8 +123,14 @@ input[type=text]:focus { border-bottom-color:var(--accent); outline:0; }
 .rose .n { left:50%; top:0; transform:translateX(-50%); } .rose .s { left:50%; bottom:0; transform:translateX(-50%); } .rose .e { right:2px; top:50%; transform:translateY(-50%); } .rose .w { left:2px; top:50%; transform:translateY(-50%); }
 #utip { position:fixed; z-index:50; max-width:260px; background:#0F2544; border:1px solid var(--line); border-radius:8px; padding:8px 11px; font-size:12.5px; line-height:1.4; color:var(--ink); pointer-events:none; display:none; box-shadow:0 6px 20px rgba(0,0,0,.35); }
 [data-t] { cursor:help; }
-#cmpbtn { position:absolute; left:14px; bottom:14px; z-index:3; padding:7px 14px; border-radius:99px; border:1px solid var(--line); background:rgba(15,37,68,.85); color:var(--ink); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
-#cmpbtn:hover { border-color:var(--ink); }
+.dock { position:absolute; left:14px; bottom:14px; z-index:3; display:flex; gap:8px; align-items:center; }
+#cmpbtn { width:34px; height:34px; padding:0; border-radius:99px; border:1px solid var(--line); background:rgba(15,37,68,.85); color:var(--ink); cursor:pointer; display:grid; place-items:center; }
+#cmpbtn:hover, #cmpbtn[aria-expanded="true"] { border-color:var(--ink); }
+#cmpbtn[aria-expanded="true"] { background:rgba(95,176,255,.22); }
+#dirbtn { width:34px; height:34px; padding:0; border-radius:99px; border:1px solid var(--line); background:rgba(15,37,68,.85); color:var(--ink); cursor:pointer; display:grid; place-items:center; }
+#dirbtn:hover, #dirbtn[aria-expanded="true"] { border-color:var(--ink); }
+#dirbtn[aria-expanded="true"] { background:rgba(95,176,255,.22); }
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 #cmpbtn[hidden], #cmp[hidden] { display:none; }
 #cmp { position:fixed; right:16px; bottom:16px; width:min(760px,calc(100vw - 32px)); max-height:calc(100vh - 32px); z-index:20; background:rgba(8,22,42,.86); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); border:1px solid rgba(143,176,214,.28); border-radius:14px; box-shadow:0 14px 44px rgba(0,0,0,.5); display:flex; flex-direction:column; padding:12px 16px 12px; overflow-y:auto; }
 #cmp .ch { cursor:move; touch-action:none; user-select:none; }
@@ -129,6 +140,24 @@ input[type=text]:focus { border-bottom-color:var(--accent); outline:0; }
 #cmp .hd { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 #cmp .rm { flex:none; width:22px; height:22px; border:1px solid rgba(143,176,214,.3); border-radius:99px; background:none; color:rgba(143,176,214,.8); font-size:13px; line-height:1; padding:0; cursor:pointer; }
 #cmp .rm:hover { color:var(--ink); border-color:var(--ink); }
+.card { border:1px solid rgba(143,176,214,.28); border-radius:14px; padding:12px 14px 14px; display:flex; flex-direction:column; gap:10px; }
+.card.win { position:absolute; left:14px; bottom:58px; width:min(340px,calc(100% - 28px)); max-height:calc(100% - 70px); overflow-y:auto; z-index:19; background:rgba(8,22,42,.88); -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); box-shadow:0 14px 44px rgba(0,0,0,.5); }
+.card[hidden] { display:none; }
+.card .chead { display:flex; justify-content:space-between; align-items:center; }
+.card .chead h2 { margin:0; }
+.card .cbody { display:flex; flex-direction:column; gap:10px; }
+#dirtog { border:1px solid rgba(143,176,214,.3); background:none; color:var(--muted); border-radius:99px; width:24px; height:24px; cursor:pointer; font-size:14px; line-height:1; padding:0; }
+#dirsvg { width:100%; max-width:300px; display:block; margin:8px auto 0; overflow:visible; }
+#dirsvg text { fill:var(--muted); font-size:10px; text-anchor:middle; dominant-baseline:middle; }
+#dirsvg text.m { fill:var(--ink); font-size:11px; font-weight:700; }
+.dirbtns { display:flex; gap:6px; margin-left:auto; }
+.dirctl { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+#dircard .seg button { font-size:11px; padding:3px 9px; font-weight:400; color:rgba(143,176,214,.75); }
+#dircard .seg button[aria-pressed="true"] { font-weight:600; color:var(--ink); }
+#dircard .seg { padding:1px; gap:1px; border-color:rgba(143,176,214,.2); }
+.chip { font:inherit; font-size:11px; padding:3px 10px; border-radius:99px; border:1px solid rgba(143,176,214,.3); background:none; color:rgba(143,176,214,.75); cursor:pointer; }
+.chip[aria-pressed="true"] { color:var(--ink); border-color:rgba(95,176,255,.6); background:rgba(95,176,255,.15); }
+.dirnote { font-size:11.5px; line-height:1.4; color:var(--muted); margin:6px 0 0; }
 #cmp .hint { margin:12px 0 4px; padding:10px 14px; border:1px dashed rgba(143,176,214,.4); border-radius:10px; color:var(--ink); font-size:13.5px; text-align:center; }
 #cmp [hidden] { display:none !important; }
 #cmp.pop { position:static; width:auto; max-height:none; height:100vh; box-sizing:border-box; border:0; border-radius:0; box-shadow:none; background:var(--bg); -webkit-backdrop-filter:none; backdrop-filter:none; }
@@ -138,6 +167,7 @@ input[type=text]:focus { border-bottom-color:var(--accent); outline:0; }
 #cmp .ch span { color:var(--muted); font-size:12.5px; flex:1; }
 #cmp .ch button { border:1px solid var(--line); background:none; color:var(--ink); border-radius:99px; width:30px; height:30px; font-size:18px; cursor:pointer; }
 @media (max-width:720px) {
+  .card.win { left:8px; bottom:58px; width:calc(100% - 16px); max-height:calc(100% - 70px); }
   #cmp { right:8px; bottom:8px; width:calc(100vw - 16px); max-height:84vh; padding:10px 12px; }
   #cmp .ch { flex-wrap:wrap; align-items:center; row-gap:4px; }
   #cmp .ch h3 { flex:1 1 0; min-width:0; font-size:13.5px; }
@@ -221,7 +251,19 @@ document.addEventListener("click", e => {
   <div class="stage" id="stage">
     <canvas id="cv" role="img" aria-label="Rivers of the world drawn on a canvas"></canvas>
     <div class="tip" id="tip"></div>
-    <button type="button" id="cmpbtn" hidden></button>
+    <div class="dock"><button type="button" id="dirbtn" aria-expanded="false" aria-controls="dircard" data-t="tp_dirbtn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" opacity=".45"/><path d="M12 5.2c2.6.3 4.6 2.2 6.4 4.6.7 1 .4 2.2-.3 3.1-1.3 1.6-2.4 3.4-4.6 4.4-1.3.6-2.7 0-3.6-1.1-1-1.2-3-1.9-3.2-3.5-.2-1.7 1.2-2.7 2-3.9.8-1.2 1.4-3.8 3.3-3.6z" fill="currentColor" fill-opacity=".3"/></svg><span class="vh" data-i="g_dir">Flow direction</span></button><button type="button" id="cmpbtn" aria-expanded="false" aria-controls="cmp" data-t="tp_cmpbtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 4.5c3 2.6-3 4.6 0 7.5s-3 4.6 0 7.5"/><path d="M16 4.5c-3 2.6 3 4.6 0 7.5s3 4.6 0 7.5"/><circle cx="8" cy="4.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="4.5" r="1.2" fill="currentColor" stroke="none"/></svg><span class="vh" data-i="cmp">Compare pinned rivers</span></button></div>
+        <div class="card win" id="dircard" hidden role="dialog" aria-modal="false">
+      <div class="chead"><h2 data-i="g_dir">Flow rose</h2><button type="button" id="dirtog" aria-label="Close">×</button></div>
+      <div class="cbody">
+        <div class="dirctl"><div class="seg small" id="dirw" aria-label="Weighting">
+          <button type="button" data-v="len" data-i="dw_len" data-t="tp_dwl" aria-pressed="true">Length</button>
+          <button type="button" data-v="riv" data-i="dw_riv" data-t="tp_dwr" aria-pressed="false">Each river</button>
+        </div><span class="dirbtns"><button type="button" id="dirall" class="chip" aria-pressed="false" data-i="dir_all" data-t="tp_dirall">All</button><button type="button" id="dirclr" class="chip" data-i="dir_clr" data-t="tp_dirclr">Clear</button></span></div>
+        <div class="dgchips" id="dirgrp" hidden></div>
+        <svg id="dirsvg" viewBox="0 0 260 260" role="img" aria-label="Distribution of flow direction"></svg>
+      </div>
+    </div>
+
     <div id="cmp" hidden role="dialog" aria-modal="false"><div class="ch"><h3 id="cmpt"></h3><span id="cmps"></span><button type="button" id="cmpclr" aria-label="Unpin all rivers" data-t="tp_clr"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9h6.6L12 4M6.7 6.5v4.5M9.3 6.5v4.5"/></svg></button><button type="button" id="cmpo" aria-label="Open in a new window" data-t="tp_pop">⧉</button><button type="button" id="cmpx" aria-label="Close">×</button></div><div class="cols" id="cmpcols"></div><div class="seg small" id="cmpm"><button type="button" data-v="0" data-i="m_sc" data-t="tp_m0">Sinuosity by scale</button><button type="button" data-v="1" data-i="m_bend" data-t="tp_m1">Curves / 100 km</button><button type="button" data-v="2" data-i="m_turn" data-t="tp_m2">Total turning</button><button type="button" data-v="3" data-i="m_bulge" data-t="tp_m3">Bulge</button></div><div id="cmpdb"></div><p class="hint" id="cmph" hidden></p><p class="nt" id="cmpn"></p></div>
     <div class="zoomctl" id="zoomctl" hidden>
       <button type="button" id="z-in" aria-label="Zoom in">+</button>
@@ -290,6 +332,7 @@ document.addEventListener("click", e => {
       </details>
     </section>
 
+
     <section>
       <details>
         <summary><h2 data-i="g_style">Display</h2></summary>
@@ -324,6 +367,7 @@ const b64 = atob(D.bin), gz = new Uint8Array(b64.length);
 for (let i = 0; i < b64.length; i++) gz[i] = b64.charCodeAt(i);
 const raw = new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
 const reachS = new Float32Array(N), reachM = new Float32Array(N);   // farthest straight-line distance reached from the source / from the mouth (km), to know which distance rings are worth drawing
+const brg = new Float32Array(T), sgl = new Float32Array(T);   // flow bearing (rad, 0 = north, clockwise) and length (km) of every stretch, from the true longitude/latitude
 const pts = new Float32Array(T * 2), eep = new Float32Array(T * 2);      // pts: km east/north of the source; eep: Equal Earth offsets from the source (km)
 {
   const R = 6371, A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, S3 = Math.sqrt(3), D2R = Math.PI / 180, Q = D.ql;
@@ -335,7 +379,7 @@ const pts = new Float32Array(T * 2), eep = new Float32Array(T * 2);      // pts:
   const rd = (off, j) => { const v = raw[off + j] | (raw[off + T + j] << 8); return v << 16 >> 16; };   // signed int16 from two byte planes
   const tmp = new Float64Array(2);
   for (let i = 0; i < N; i++) {
-    let qa = 0, qb = 0, lon0 = 0, lat0 = 0, e0x = 0, e0y = 0;
+    let qa = 0, qb = 0, lon0 = 0, lat0 = 0, e0x = 0, e0y = 0, plon = 0, plat = 0;
     for (let k = 0; k < NP; k++) {
       const j = i * NP + k;
       qa += rd(0, j); qb += rd(2 * T, j);
@@ -343,6 +387,8 @@ const pts = new Float32Array(T * 2), eep = new Float32Array(T * 2);      // pts:
       ee(lon, lat, tmp, 0);
       if (k === 0) { lon0 = lon; lat0 = lat; e0x = tmp[0]; e0y = tmp[1]; }
       pts[2 * j] = (lon - lon0) * 111.32 * Math.cos(lat * D2R); pts[2 * j + 1] = (lat - lat0) * 110.57;
+      if (k > 0) { const dx = (lon - plon) * 111.32 * Math.cos((lat + plat) / 2 * D2R), dy = (lat - plat) * 110.57; sgl[j] = Math.hypot(dx, dy); let th = Math.atan2(dx, dy); if (th < 0) th += 2 * Math.PI; brg[j] = th; }
+      plon = lon; plat = lat;
       eep[2 * j] = tmp[0] - e0x; eep[2 * j + 1] = tmp[1] - e0y;
     }
     const b = i * NP, ex = pts[2 * (b + NP - 1)], ey = pts[2 * (b + NP - 1) + 1]; let rs = 0, rm = 0;
@@ -416,7 +462,7 @@ const TXT = {
     tp_src: "Rivers start at the common point and run towards their mouth.", tp_mouth: "Rivers end at the common point and run back to their source.",
     tp_sin: "Length of the course divided by the straight distance from source to mouth. 1 = a straight line; the higher, the more it winds. Unreliable where the line is fragmentary.", h_shape: "What shapes a river",
     i_shape: "A river's course is the outcome of several things acting together: relief and slope (steep mountain rivers run fairly straight, gentle plains let them meander), tectonics and geology (faults, rifts and fold belts guide valleys and cause abrupt bends; hard rock forces detours), water and sediment supply (meandering, braiding), climate and runoff, past glaciation and sea-level change that rearranged drainage, and human works such as canals, straightening and dams. This page shows the result, not the cause: a shape alone does not tell you which factor dominates.",
-    cmp: "Compare pinned rivers", cmp_t: "Same ends, different bends", cmp_s: "Every river is scaled so source (●) and mouth (○) are the same distance apart.", sc_f: "Small bends", sc_m: "Medium", sc_c: "Big loops", tg_big: "Winding comes mostly from a few big loops", tg_mix: "Winding comes from both big loops and small bends", tg_small: "Winding comes mostly from many small bends", sin: "Sinuosity", m_sc: "Sinuosity by scale", m_bend: "Curves / 100 km", m_turn: "Total turning", m_bulge: "Bulge", mu_bend: "curve reversals per 100 km", mu_turn: "degrees per 100 km", mu_bulge: "% of the straight source–mouth distance", tp_m0: "Sinuosity (length ÷ straight-line distance) measured over stretches whose straight-line distance is 1 %, 5 % and 20 % of the river's length: small bends, medium bends and big loops.", tp_m1: "How often the course switches from bending one way to bending the other, per 100 km. More means more frequent curves, not bigger ones.", tp_m2: "Total change of direction along the course, in degrees per 100 km. High for a winding river whatever the size of its bends.", cmp_pick: "Pick another river to compare it with: click it on the map or use the search box.", tp_rm: "Unpin this river", tp_clr: "Unpin all rivers", tp_pop: "Open in a separate window; it keeps updating when you pin or unpin rivers.", tp_m3: "Largest sideways distance from the straight source–mouth line, as a % of that distance. Separates rivers that bulge out from those that hug the line.", cmp_n: "Measured on the full-resolution course (points about 3 km apart).", cmp_lo: "High-resolution geometry could not be loaded: showing the 200-point version.", cmp_ld: "Loading high-resolution geometry…",
+    cmp: "Compare pinned rivers", cmp_t: "Same ends, different bends", cmp_s: "Every river is scaled so source (●) and mouth (○) are the same distance apart.", sc_f: "Small bends", sc_m: "Medium", sc_c: "Big loops", tg_big: "Winding comes mostly from a few big loops", tg_mix: "Winding comes from both big loops and small bends", tg_small: "Winding comes mostly from many small bends", sin: "Sinuosity", m_sc: "Sinuosity by scale", m_bend: "Curves / 100 km", m_turn: "Total turning", m_bulge: "Bulge", mu_bend: "curve reversals per 100 km", mu_turn: "degrees per 100 km", mu_bulge: "% of the straight source–mouth distance", tp_m0: "Sinuosity (length ÷ straight-line distance) measured over stretches whose straight-line distance is 1 %, 5 % and 20 % of the river's length: small bends, medium bends and big loops.", tp_m1: "How often the course switches from bending one way to bending the other, per 100 km. More means more frequent curves, not bigger ones.", tp_m2: "Total change of direction along the course, in degrees per 100 km. High for a winding river whatever the size of its bends.", g_dir: "Flow rose", tp_cmpbtn: "Compare the pinned rivers: same ends, different bends", dw_len: "Length", dw_riv: "Each river", dir_all: "All", dir_clr: "Clear", tp_dirclr: "Clear the chart: hide all lines and the density of all rivers", tp_dirall: "Show or hide the density of all the rivers currently shown; pinned rivers keep their line", tp_dwl: "Every kilometre of river counts the same, so the longest rivers dominate: the direction in which most river length flows.", tp_dwr: "Each river counts the same, however long it is: the direction of the typical river.", tp_dirbtn: "Flow rose: where the rivers flow toward", dir_h: "Direction the water flows toward, from source to mouth. Fill: rivers currently shown. Lines: pinned rivers, each scaled to its own maximum.", dir_mode: (a, p) => `Most frequent: ${a} (${p} % of the course within ±22.5°)`, dirn: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], dir_tip: (a, p) => `${p} % of the course flows toward ${a} (±11.25°)`, cmp_pick: "Pick another river to compare it with: click it on the map or use the search box.", tp_rm: "Unpin this river", tp_clr: "Unpin all rivers", tp_pop: "Open in a separate window; it keeps updating when you pin or unpin rivers.", tp_m3: "Largest sideways distance from the straight source–mouth line, as a % of that distance. Separates rivers that bulge out from those that hug the line.", cmp_n: "Measured on the full-resolution course (points about 3 km apart).", cmp_lo: "High-resolution geometry could not be loaded: showing the 200-point version.", cmp_ld: "Loading high-resolution geometry…",
     tp_vall: "All rivers in one panel.", tp_vcont: "One panel per continent; click a panel to focus it.", tp_vocean: "One panel per ocean basin the river drains to (inland basins separate); click a panel to focus it.", minlen: "Length", reset: "Reset to defaults", dl: "Download the poster (PDF)", find: "Find a river…", outlines: "Continent outlines",
     famous: "Highlight rivers", showunn: "Show unnamed rivers", fixscale: "Fixed scale", nhi: "Highlighted rivers", nhi_c: "Highlighted per continent", nhi_f: "Highlighted in this continent", opacity: "Opacity", width: "Line width", minsin: "Sinuosity", zoomlbl: "Zoom (scroll and drag)", h_len: "Longest", h_sin: "Most sinuous", sinu: "sinuosity", gb_cont: "Continent", gb_ocean: "Ocean", grphint: "Ocean: where the river basin finally drains. Inland basins have no outlet to the sea.", nhi_o: "Highlighted per ocean basin", nhi_fo: "Highlighted in this basin", ocean: ["Atlantic Ocean", "Pacific Ocean", "Indian Ocean", "Arctic Ocean", "Mediterranean & Black Sea", "Inland basins"], ocode: ["ATL", "PAC", "IND", "ARC", "MED", "INL"], c_base: "Default colour", c_dir: "By flow direction", dirtxt: "Flow direction, from source to mouth", flows: "flows to", dir8: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"],
     i_data: "Rivers: GSriver (Liu et al., Figshare, CC BY 4.0), a global river network that fuses HydroRIVERS, OpenStreetMap and GRIT, so every river is a connected course from source to mouth following the main stem. 4,152 courses: all rivers of 400 km or more, plus shorter ones with a large drainage area (10,000 km² or more) and the five largest rivers of each country. Names come from OpenStreetMap, matched to English names with Natural Earth for the main rivers; a few are renamed by hand (e.g. Missouri–Mississippi, Darling–Murray). Where several rivers form one main stem, the chain is shown under its best-known name. Which branch counts as the main stem at a confluence is a convention inherited from the dataset, so the course that reaches the sea may carry a tributary's name (the Tarn and the Garonne are the textbook case; the Garonne is fixed by hand). Ocean basins come from HydroRIVERS and Natural Earth marine areas. Some source names lost letters (å, ä, ö, ç, ñ, ł…); the visible ones are restored by hand. Continents come from Natural Earth country boundaries, with Russia split at 60° E. Lengths come from the full-resolution lines; each river is resampled to 200 points for display.", i_how: "Each river is drawn from its source (or mouth) with its real bearing kept (Radial) or rotated so that the mouth points north (Drop). With equal length every river is scaled to the same length; with fixed ends every river is scaled by the straight distance from source to mouth, so all of them start and end at the same two points and only the shape of the course between them is left; with real length distances are in km and the rings mark 500 and 1,000 km and then every 1,000 km (finer when no river reaches 1,000 km), only where some river reaches that far. Sinuosity is the length of the course divided by the straight distance from source to mouth (1 = straight); it is unreliable where a line is fragmentary or the river doubles back (values above 5 are left out of the \"most sinuous\" ranking).", h_data: "Data", h_how: "How it is built", h_author: "Author", foot1: "Data: GSriver (HydroRIVERS + OpenStreetMap + GRIT).",
@@ -431,7 +477,7 @@ const TXT = {
     tp_src: "Los ríos parten del punto común hacia su desembocadura.", tp_mouth: "Los ríos terminan en el punto común y retroceden hacia su nacimiento.",
     tp_sin: "Longitud del cauce dividida por la distancia en línea recta entre nacimiento y desembocadura. 1 = recta; cuanto mayor, más serpentea. No es fiable si la línea está fragmentada.", h_shape: "Qué da forma a un río",
     i_shape: "El recorrido de un río es el resultado de varios factores a la vez: relieve y pendiente (los ríos de montaña, con mucha pendiente, tienden a ser más rectos; las llanuras permiten meandros), tectónica y geología (fallas, rifts y cordilleras plegadas guían los valles y provocan giros bruscos; la roca dura obliga a rodeos), aporte de agua y sedimentos (meandros, trenzado), clima y escorrentía, glaciaciones y cambios del nivel del mar que reorganizaron el drenaje, y obras humanas como canales, rectificaciones y presas. Esta página muestra el resultado, no la causa: la forma por sí sola no dice qué factor domina.",
-    cmp: "Comparar ríos fijados", cmp_t: "Mismos extremos, distintas curvas", cmp_s: "Cada río se escala para que nacimiento (●) y desembocadura (○) queden a la misma distancia.", sc_f: "Curvas pequeñas", sc_m: "Medias", sc_c: "Grandes giros", tg_big: "La sinuosidad viene sobre todo de pocos giros grandes", tg_mix: "La sinuosidad viene de giros grandes y de curvas pequeñas", tg_small: "La sinuosidad viene sobre todo de muchas curvas pequeñas", sin: "Sinuosidad", m_sc: "Sinuosidad por escala", m_bend: "Curvas / 100 km", m_turn: "Giro total", m_bulge: "Panza", mu_bend: "cambios de sentido de curva por 100 km", mu_turn: "grados por 100 km", mu_bulge: "% de la distancia recta nacimiento–desembocadura", tp_m0: "Sinuosidad (longitud ÷ distancia en línea recta) medida en tramos cuya distancia recta es el 1 %, 5 % y 20 % de la longitud del río: curvas pequeñas, medias y grandes giros.", tp_m1: "Cuántas veces por cada 100 km el cauce pasa de curvar hacia un lado a curvar hacia el otro. Más es curvas más frecuentes, no más grandes.", tp_m2: "Cambio total de dirección a lo largo del cauce, en grados por 100 km. Alto en un río sinuoso, sea cual sea el tamaño de sus curvas.", cmp_pick: "Elige otro río para compararlo: púlsalo en el mapa o búscalo en el buscador.", tp_rm: "Quitar este río", tp_clr: "Quitar todos los ríos", tp_pop: "Abrir en una ventana aparte; se sigue actualizando al fijar o quitar ríos.", tp_m3: "Mayor distancia lateral a la recta nacimiento–desembocadura, en % de esa distancia. Distingue los ríos que se abomban de los que siguen la recta.", cmp_n: "Medido sobre el cauce de alta resolución (puntos cada 3 km aproximadamente).", cmp_lo: "No se pudo cargar la geometría de alta resolución: se muestra la versión de 200 puntos.", cmp_ld: "Cargando geometría de alta resolución…",
+    cmp: "Comparar ríos fijados", cmp_t: "Mismos extremos, distintas curvas", cmp_s: "Cada río se escala para que nacimiento (●) y desembocadura (○) queden a la misma distancia.", sc_f: "Curvas pequeñas", sc_m: "Medias", sc_c: "Grandes giros", tg_big: "La sinuosidad viene sobre todo de pocos giros grandes", tg_mix: "La sinuosidad viene de giros grandes y de curvas pequeñas", tg_small: "La sinuosidad viene sobre todo de muchas curvas pequeñas", sin: "Sinuosidad", m_sc: "Sinuosidad por escala", m_bend: "Curvas / 100 km", m_turn: "Giro total", m_bulge: "Panza", mu_bend: "cambios de sentido de curva por 100 km", mu_turn: "grados por 100 km", mu_bulge: "% de la distancia recta nacimiento–desembocadura", tp_m0: "Sinuosidad (longitud ÷ distancia en línea recta) medida en tramos cuya distancia recta es el 1 %, 5 % y 20 % de la longitud del río: curvas pequeñas, medias y grandes giros.", tp_m1: "Cuántas veces por cada 100 km el cauce pasa de curvar hacia un lado a curvar hacia el otro. Más es curvas más frecuentes, no más grandes.", tp_m2: "Cambio total de dirección a lo largo del cauce, en grados por 100 km. Alto en un río sinuoso, sea cual sea el tamaño de sus curvas.", g_dir: "Rosa del flujo", tp_cmpbtn: "Comparar los ríos fijados: mismos extremos, distintas curvas", dw_len: "Longitud", dw_riv: "Cada río", dir_all: "Todos", dir_clr: "Limpiar", tp_dirclr: "Limpiar el gráfico: oculta todas las líneas y la densidad de todos los ríos", tp_dirall: "Muestra u oculta la densidad de todos los ríos mostrados; los ríos fijados conservan su línea", tp_dwl: "Cada kilómetro de río cuenta igual, así que dominan los ríos más largos: la dirección en la que fluye la mayor parte de la longitud fluvial.", tp_dwr: "Cada río cuenta igual, sea cual sea su longitud: la dirección del río típico.", tp_dirbtn: "Rosa del flujo: hacia dónde fluyen los ríos", dir_h: "Dirección hacia la que fluye el agua, del nacimiento a la desembocadura. Relleno: ríos mostrados. Líneas: ríos fijados, cada uno a escala de su propio máximo.", dir_mode: (a, p) => `Más frecuente: ${a} (${p} % del recorrido dentro de ±22,5°)`, dirn: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"], dir_tip: (a, p) => `${p} % del recorrido va hacia ${a} (±11,25°)`, cmp_pick: "Elige otro río para compararlo: púlsalo en el mapa o búscalo en el buscador.", tp_rm: "Quitar este río", tp_clr: "Quitar todos los ríos", tp_pop: "Abrir en una ventana aparte; se sigue actualizando al fijar o quitar ríos.", tp_m3: "Mayor distancia lateral a la recta nacimiento–desembocadura, en % de esa distancia. Distingue los ríos que se abomban de los que siguen la recta.", cmp_n: "Medido sobre el cauce de alta resolución (puntos cada 3 km aproximadamente).", cmp_lo: "No se pudo cargar la geometría de alta resolución: se muestra la versión de 200 puntos.", cmp_ld: "Cargando geometría de alta resolución…",
     tp_vall: "Todos los ríos en un panel.", tp_vcont: "Un panel por continente; pulsa un panel para enfocarlo.", tp_vocean: "Un panel por cuenca oceánica a la que vierte el río (las endorreicas aparte); pulsa un panel para enfocarlo.", minlen: "Longitud", reset: "Restablecer valores", dl: "Descargar el póster (PDF)", find: "Buscar un río…", outlines: "Contornos de continentes",
     famous: "Destacar ríos", showunn: "Mostrar ríos sin nombre", fixscale: "Escala fija", nhi: "Ríos destacados", nhi_c: "Destacados por continente", nhi_f: "Destacados en este continente", opacity: "Opacidad", width: "Grosor", minsin: "Sinuosidad", zoomlbl: "Zoom (rueda y arrastrar)", h_len: "Más largos", h_sin: "Más sinuosos", sinu: "sinuosidad", gb_cont: "Continente", gb_ocean: "Océano", grphint: "Océano: destino final de la cuenca. Las cuencas interiores no tienen salida al mar.", nhi_o: "Destacados por cuenca oceánica", nhi_fo: "Destacados en esta cuenca", ocean: ["Océano Atlántico", "Océano Pacífico", "Océano Índico", "Océano Ártico", "Mediterráneo y mar Negro", "Cuencas interiores"], ocode: ["ATL", "PAC", "IND", "ÁRT", "MED", "INT"], c_base: "Color base", c_dir: "Por dirección del flujo", dirtxt: "Dirección del flujo, de la fuente a la desembocadura", flows: "fluye hacia", dir8: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"],
     i_data: "Ríos: GSriver (Liu et al., Figshare, CC BY 4.0), una red fluvial global que fusiona HydroRIVERS, OpenStreetMap y GRIT, de modo que cada río es un cauce continuo desde el nacimiento hasta la desembocadura siguiendo el eje principal. 4.152 cauces: todos los de 400 km o más, más otros más cortos con una cuenca grande (10.000 km² o más) y los cinco mayores de cada país. Los nombres vienen de OpenStreetMap, emparejados con los nombres en inglés de Natural Earth para los ríos principales; unos pocos se renombran a mano (p. ej. Missouri–Mississippi, Darling–Murray). Cuando varios ríos forman un mismo eje principal, la cadena se muestra con su nombre más conocido. Qué ramal cuenta como eje principal en una confluencia es una convención heredada del conjunto de datos, así que el cauce que llega al mar puede llevar el nombre de un afluente (el Tarn y el Garona son el caso típico; el Garona está corregido a mano). Las cuencas oceánicas salen de HydroRIVERS y de las áreas marinas de Natural Earth. Algunos nombres de origen perdieron letras (å, ä, ö, ç, ñ, ł…); los más visibles están restaurados a mano. Los continentes salen de las fronteras de países de Natural Earth, con Rusia partida en 60° E. Las longitudes salen de las líneas a resolución completa; cada río se remuestrea a 200 puntos para dibujarlo.", i_how: "Cada río se dibuja desde su nacimiento (o desembocadura) con su rumbo real (Radial) o girado para que la desembocadura mire al norte (Gota). Con longitud igual todos se escalan a la misma longitud; con extremos fijos cada río se escala por la distancia en línea recta entre nacimiento y desembocadura, de modo que todos empiezan y acaban en los mismos dos puntos y solo queda la forma del recorrido entre ambos; con longitud real las distancias son en km y los círculos marcan 500 y 1.000 km y después cada 1.000 km (más finos si ningún río llega a 1.000 km), solo donde algún río llega tan lejos. La sinuosidad es la longitud del cauce dividida por la distancia en línea recta entre nacimiento y desembocadura (1 = recto); no es fiable si la línea está fragmentada o el río da la vuelta (los valores por encima de 5 se excluyen del ranking de «más sinuosos»).", h_data: "Datos", h_how: "Cómo está hecho", h_author: "Autor", foot1: "Datos: GSriver (HydroRIVERS + OpenStreetMap + GRIT).",
@@ -564,6 +610,7 @@ function lerpView(a, b, e) {
 let V = null, anim = null;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function retarget(animate = true) {
+  try { dirSched(); } catch (e) {}
   resetZ(); if (opts.layout !== "cont") opts.focus = -1;
   const toP = tgtOf(), toV = computeView(toP), toGeo = geoTarget();
   if (!animate || reduce || !V) { Object.assign(P, toP); V = toV; GEO.set(toGeo); anim = null; kick(); return; }
@@ -1050,7 +1097,7 @@ function buildChips() {
   });
 }
 function renderPins() {
-  const box = $("pins"); box.innerHTML = ""; try { updCmpBtn(); if (!cmp.hidden) openCmp(); } catch (e) {}
+  const box = $("pins"); box.innerHTML = ""; try { updCmpBtn(); if (!cmp.hidden) openCmp(); } catch (e) {} dirSched();
   [...opts.pinned].forEach(i => {
     const s = document.createElement("span"); s.className = "pin"; s.append(name[i] || t("unnamed")); const pc = hlColor(i); s.style.borderColor = pc; s.style.color = pc;
     const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", t("pinned") + " " + (name[i] || ""));
@@ -1060,7 +1107,7 @@ function renderPins() {
 function applyFilter() {
   let n = 0;
   for (let i = 0; i < N; i++) { const on = km[i] >= opts.minKm && (opts.maxKm >= KM_HI || km[i] <= opts.maxKm) && sn[i] >= opts.minS && (opts.maxS >= 5 || sn[i] <= opts.maxS) && opts.conts.has(cont[i]) && (opts.unnamed || name[i]); visT[i] = on ? 1 : 0; if (on) n++; }
-  $("count").textContent = TXT[lang].shown(n, N); $("sub").textContent = t("sub")(n); clearTimeout(fitTimer); fitTimer = setTimeout(refit, 200); kick();
+  $("count").textContent = TXT[lang].shown(n, N); $("sub").textContent = t("sub")(n); clearTimeout(fitTimer); fitTimer = setTimeout(refit, 200); kick(); dirSched();
 }
 const KM_LO = 100, KM_HI = 7000, kmOf = p => { const v = KM_LO * Math.pow(KM_HI / KM_LO, p / 1000); return p >= 1000 ? KM_HI : Math.round(v / 10) * 10; }, posOf = k => Math.round(1000 * Math.log(k / KM_LO) / Math.log(KM_HI / KM_LO));
 const paintRange = el => {
@@ -1116,7 +1163,7 @@ function sync() {
   const oc = opts.group === "ocean", nk = pf ? (oc ? "nhi_fo" : "nhi_f") : pc ? (oc ? "nhi_o" : "nhi_c") : "nhi"; $("nhi-lbl").textContent = t(nk); $("nhi-lbl").dataset.i = nk;
 }
 function applyLang() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang; try { dirSched(); } catch (e) {}
   document.querySelectorAll("[data-i]").forEach(el => { const v = TXT[lang][el.dataset.i]; if (typeof v === "string") el.textContent = v; });
   document.querySelectorAll("[data-t]").forEach(el => { const v = TXT[lang][el.dataset.t]; if (v) el.setAttribute("aria-label", el.textContent + ". " + v); });
   $("l-en").setAttribute("aria-pressed", lang === "en"); $("l-es").setAttribute("aria-pressed", lang === "es");
@@ -1202,11 +1249,107 @@ function resize() {
   combos.forEach((c, n) => setTimeout(() => { if (!anim) bounds({ A: c[0], R: c[1], S: c[2], M: c[3], F: c[4] || 0 }); }, 600 + n * 250)); }
 }
 new ResizeObserver(resize).observe(stage);
+/* ---------- flow-direction rose ---------- */
+const DB = 90; let dirW = "len", dirAll = false, dirTm = 0, DS = null; const dirOff = new Set(), dirInit = {};                  // 4° bins
+const DK = (() => { const k = []; let t = 0; for (let o = -8; o <= 8; o++) { const w = Math.exp(-0.5 * (o / 2.75) ** 2); k.push([o, w]); t += w; } return k.map(([o, w]) => [o, w / t]); })();
+const hsCache = new Map();
+function segsOf(i) {   // bearing and length of every stretch from the full-resolution course (about 3 km apart); null while it is not loaded or for rivers without it
+  if (hrState !== 2 || !HR.cnt[i]) return null;
+  let r = hsCache.get(i); if (r) return r;
+  const n = HR.cnt[i], o = HR.off[i], lo = HR.dv.getInt32(o, true), la = HR.dv.getInt32(o + 4, true);
+  const dl = new Int16Array(HR.ab.slice(o + 8, o + 8 + 2 * (n - 1))), da = new Int16Array(HR.ab.slice(o + 8 + 2 * (n - 1), o + 8 + 4 * (n - 1)));
+  const b = new Float32Array(n - 1), w = new Float32Array(n - 1); let a = lo, c = la;
+  for (let j = 1; j < n; j++) { const pa = a, pc = c; a += dl[j - 1]; c += da[j - 1]; const dx = (a - pa) / HQ * 111.32 * Math.cos((a + pa) / 2 / HQ * Math.PI / 180 * 0 + (c + pc) / 2 / HQ * Math.PI / 180), dy = (c - pc) / HQ * 110.57; w[j - 1] = Math.hypot(dx, dy); let th = Math.atan2(dx, dy); if (th < 0) th += 2 * Math.PI; b[j - 1] = th; }
+  r = { b, w, n: n - 1 }; hsCache.set(i, r); return r;
+}
+function dirHist(ids, byRiver) {
+  const h = new Float64Array(DB), l = new Float64Array(DB);
+  for (const i of ids) {
+    l.fill(0); let tot = 0;
+    const S = segsOf(i);
+    if (S) { for (let k = 0; k < S.n; k++) { const w = S.w[k]; if (!(w > 0)) continue; l[Math.round(S.b[k] / (2 * Math.PI) * DB) % DB] += w; tot += w; } }
+    else for (let k = 1; k < NP; k++) { const j = i * NP + k, w = sgl[j]; if (!(w > 0)) continue; l[Math.round(brg[j] / (2 * Math.PI) * DB) % DB] += w; tot += w; }
+    if (!(tot > 0)) continue; const f = byRiver ? 1 / tot : 1; for (let b = 0; b < DB; b++) h[b] += l[b] * f;
+  }
+  const sm = new Float64Array(DB); let mx = 0, mb = 0;
+  for (let b = 0; b < DB; b++) { let v = 0; for (const [o, w] of DK) v += h[(b + o + DB) % DB] * w; sm[b] = v; if (v > mx) { mx = v; mb = b; } }
+  if (mx > 0) for (let b = 0; b < DB; b++) sm[b] /= mx;
+  let tot = 0; for (let b = 0; b < DB; b++) tot += h[b];
+  return { h, sm, mb, mx, tot };
+}
+let dirKeys = [], dirHlOff = false, dirOn = new Set(), dirLastFoc = -2;   // dirOn: groups compared with the enlarged continent
+function dirDraw() {
+  const svg = $("dirsvg"); if (!svg || typeof visT === "undefined" || $("dircard").hidden) return;
+  const C = 130, R = 106, R0 = 14, P = (a, r) => [C + r * Math.sin(a), C - r * Math.cos(a)];
+  const foc = opts.layout === "cont" && opts.focus >= 0;   // a continent (or ocean) is enlarged: the background keeps only its rivers, plus the pinned ones
+  const ids = []; for (let i = 0; i < N; i++) if (visT[i] > 0.5 && (!foc || grp[i] === opts.focus)) ids.push(i);
+  let g = "";
+  for (let q = 1; q <= 5; q++) g += `<circle cx="${C}" cy="${C}" r="${R0 + (R - R0) * q / 5}" fill="none" stroke="rgba(143,176,214,${q === 5 ? .4 : .2})" stroke-width="1"/>`;
+  for (let q = 0; q < 8; q++) { const a = q * Math.PI / 4, [x1, y1] = P(a, R0), [x2, y2] = P(a, R), [tx, ty] = P(a, R + 13); g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(143,176,214,.2)" stroke-dasharray="2 3"/><text class="${q % 2 ? "" : "m"}" x="${tx}" y="${ty}" transform="rotate(${q * 45 > 90 && q * 45 < 270 ? q * 45 + 180 : q * 45} ${tx} ${ty})">${t("dirn")[q]}</text>`; }
+  const poly = d => Array.from(d, (v, b) => P(b / DB * 2 * Math.PI, R0 + (R - R0) * v).map(z => z.toFixed(1)).join(",")).join(" ");
+  const D = [];   // every line shares one radial scale (share of course per direction), so the shapes agree with the tooltip percentages
+  let HA = null;
+  if (dirAll && ids.length) { HA = dirHist(ids, dirW === "riv"); D.push([HA, ` fill="rgba(95,176,255,.5)" stroke="#8FD0FF" stroke-width="1.2" stroke-linejoin="round"`]); }
+  if (dirLastFoc !== (foc ? opts.focus : -1)) { dirLastFoc = foc ? opts.focus : -1; dirOn = new Set(foc ? [opts.focus] : []); }   // each time a continent is enlarged, start from its own line
+  const gl = [], gbox = $("dirgrp");
+  if (opts.layout === "cont") {
+    const G = new Map(); for (let i = 0; i < N; i++) if (visT[i] > 0.5) { const c = grp[i]; if (!G.has(c)) G.set(c, []); G.get(c).push(i); }
+    gbox.hidden = false; gbox.innerHTML = "";
+    const keys = [...G.keys()].sort((p, q) => p - q); dirKeys = keys;
+    if (!dirInit[opts.group]) { dirInit[opts.group] = true; const pool = keys.slice(); while (pool.length > 2) pool.splice(Math.floor(Math.random() * pool.length), 1); keys.forEach(c => { if (!pool.includes(c)) dirOff.add(opts.group + c); }); }   // by default two groups, picked at random
+    keys.forEach(c => {
+      const on = foc ? dirOn.has(c) : !dirOff.has(opts.group + c), col = gcol(c), bt = document.createElement("button"); bt.type = "button"; bt.className = "chip"; bt.setAttribute("aria-pressed", on); bt.style.setProperty("--c", col); bt.innerHTML = "<i></i>" + gnm(c);
+      bt.addEventListener("click", () => { if (foc) { dirOn.has(c) ? dirOn.delete(c) : dirOn.add(c); dirSched(); } else { const k = opts.group + c; dirOff.has(k) ? dirOff.delete(k) : dirOff.add(k); dirSched(); } }); gbox.appendChild(bt);   // enlarged: the chips add or remove other continents to compare with
+      if (on) { const H = dirHist(G.get(c), dirW === "riv"); if (H.mx > 0) { D.push([H, ` fill="${col}" fill-opacity=".12" stroke="${col}" stroke-width="1.5" stroke-linejoin="round"`]); gl.push({ c, H, col, nm: gnm(c) }); } }
+    });
+  } else gbox.hidden = true;
+  const showPins = opts.layout !== "cont" || opts.focus >= 0;   // in the by-continent / by-ocean views pinned rivers only appear once a continent is focused
+  const PC = ["#FFD27A", "#FF8FA3"], defHl = showPins && !opts.pinned.size && opts.famous && !dirHlOff ? highlighted().slice(0, 2) : [];   // by default two of the highlighted rivers; pinned rivers replace them
+  const RL = showPins ? [...opts.pinned].map(i => ({ i, c: hlColor(i) })).concat(defHl.map((i, k) => ({ i, c: PC[k] }))) : [];
+  for (const { i, c } of RL) { const H = dirHist([i], false); if (H.mx > 0) D.push([H, ` fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="1.7" stroke-linejoin="round"`]); }
+  const sc = H => H.mx / (H.tot || 1), M = Math.max(1e-9, ...D.map(([H]) => sc(H)));
+  for (const [H, at] of D) g += `<polygon points="${poly(H.sm.map(v => v * sc(H) / M))}"${at}/>`;
+  g += `<circle cx="${C}" cy="${C}" r="${R0}" fill="#08162A" stroke="rgba(143,176,214,.35)"/>`;
+  svg.innerHTML = g;
+  DS = { H: HA, groups: gl, pins: RL.map(({ i, c }) => ({ i, H: dirHist([i], false), c })) };
+}
+function dirSched() { clearTimeout(dirTm); dirTm = setTimeout(dirDraw, 90); }
+$("dirclr").addEventListener("click", () => { dirAll = false; dirHlOff = true; $("dirall").setAttribute("aria-pressed", false); dirKeys.forEach(c => dirOff.add(opts.group + c)); dirSched(); });
+$("dirall").addEventListener("click", e => { dirAll = !dirAll; e.currentTarget.setAttribute("aria-pressed", dirAll); dirSched(); });
+document.querySelectorAll("#dirw button").forEach(b => b.addEventListener("click", () => { dirW = b.dataset.v; document.querySelectorAll("#dirw button").forEach(x => x.setAttribute("aria-pressed", x === b)); dirSched(); }));
+
+
+(() => {   // tooltip on the rose: share of the course flowing toward the 45° sector under the pointer, for the shown rivers and for each pinned river
+  const svg = $("dirsvg"), u = document.getElementById("utip"); let tt = 0;
+  const share = (H, b) => { let n = 0, a = 0; for (let k = 0; k < DB; k++) { a += H.h[k]; if (Math.min((k - b + DB) % DB, (b - k + DB) % DB) <= 2.8125) n += H.h[k]; } return a > 0 ? Math.round(100 * n / a) : 0; };
+  const hide = () => { u.style.display = "none"; const w = svg.querySelector("#dirwedge"); if (w) w.remove(); };
+  const show = e => {
+    if (!DS || (!DS.H && !DS.pins.length && !DS.groups.length)) return; const r = svg.getBoundingClientRect(), k = 260 / r.width, x = (e.clientX - r.left) * k - 130, y = (e.clientY - r.top) * k - 130, rad = Math.hypot(x, y);
+    if (rad < 14 || rad > 112) { hide(); return; }
+    let a = Math.atan2(x, -y); if (a < 0) a += 2 * Math.PI; const b = Math.round(a / (2 * Math.PI) * DB) % DB, deg = Math.round(b * 360 / DB), nm = t("dirn")[Math.round(deg / 45) % 8];
+    let h = `<b>${nm} (${deg}°)</b>`; if (DS.H) h += `<br>${t("dir_tip")(nm, share(DS.H, b).toLocaleString(lang))}`;
+    DS.groups.forEach(p => { h += `<br><span style="color:${p.col}">●</span> ${p.nm}: ${share(p.H, b).toLocaleString(lang)} %`; });
+    DS.pins.forEach(p => { h += `<br><span style="color:${p.c}">●</span> ${name[p.i] || t("unnamed")}: ${share(p.H, b).toLocaleString(lang)} %`; });
+    u.innerHTML = h; u.style.display = "block";
+    const w = u.offsetWidth, hh = u.offsetHeight; u.style.left = Math.min(Math.max(8, e.clientX + 14), innerWidth - w - 8) + "px"; u.style.top = Math.max(8, e.clientY - hh - 12) + "px";
+    let wd = svg.querySelector("#dirwedge"); if (!wd) { wd = document.createElementNS("http://www.w3.org/2000/svg", "path"); wd.id = "dirwedge"; wd.setAttribute("fill", "rgba(255,255,255,.1)"); wd.setAttribute("pointer-events", "none"); svg.appendChild(wd); }
+    const A0 = (b - 2.8125) / DB * 2 * Math.PI, pt = (q, rr) => [130 + rr * Math.sin(q), 130 - rr * Math.cos(q)].map(z => z.toFixed(1)).join(",");
+    let d = "M" + pt(A0, 14); for (let q = 0; q <= 8; q++) d += "L" + pt(A0 + q / 8 * 5.625 / DB * 2 * Math.PI, 106); for (let q = 8; q >= 0; q--) d += "L" + pt(A0 + q / 8 * 5.625 / DB * 2 * Math.PI, 14); wd.setAttribute("d", d + "Z");
+  };
+  svg.addEventListener("mousemove", e => { if (!matchMedia("(hover:none)").matches) show(e); });
+  svg.addEventListener("mouseleave", hide);
+  svg.addEventListener("click", e => { if (matchMedia("(hover:none)").matches) { show(e); clearTimeout(tt); tt = setTimeout(hide, 2600); } });
+  const card = $("dircard"), btn = $("dirbtn");
+  const setDir = b => { card.hidden = !b; btn.setAttribute("aria-expanded", b); if (b) { dirDraw(); loadHR(); } else hide(); };
+  btn.addEventListener("click", () => setDir(card.hidden));
+  $("dirtog").addEventListener("click", () => setDir(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) setDir(false); });
+})();
 applyLang(); resize();
 /* ---------- compare pinned rivers (fixed ends, same chord, bend-scale bars) ---------- */
 const cmp = $("cmp"), cmpBtn = $("cmpbtn");
 let popW = null; const cmpHome = cmp.parentNode;
-function setCmpOpen(b) { if (!b && popW) { try { popW.close(); } catch (e) {} } cmp.hidden = !b; }   // floating window: the stage stays live so pins can be changed while it is open
+function setCmpOpen(b) { if (!b && popW) { try { popW.close(); } catch (e) {} } cmp.hidden = !b; cmpBtn.setAttribute("aria-expanded", b); }   // floating window: the stage stays live so pins can be changed while it is open
 function popIn() { if (!popW) return; popW = null; cmp.classList.remove("pop"); cmpHome.appendChild(cmp); if (!cmp.hidden) requestAnimationFrame(openCmp); }
 function popOut() {
   if (popW && !popW.closed) { popW.focus(); return; }
@@ -1240,7 +1383,7 @@ async function loadHR() {
     for (let i = 0; i < n; i++) { off[i] = o; if (cnt[i]) o += 8 + 4 * (cnt[i] - 1); }
     HR = { ab, dv, cnt, off }; hrState = 2;
   } catch (e) { hrState = 3; hrErr = String(e && e.message || e); }
-  if (!cmp.hidden) openCmp();
+  if (!cmp.hidden) openCmp(); try { hsCache.clear(); dirSched(); } catch (e) {}
 }
 function geom(i) {   // course of river i as km east/north of its source: full resolution when available, otherwise the 200-point line
   if (hrState === 2 && HR.cnt[i]) {
@@ -1316,7 +1459,7 @@ function openCmp() {
     d.querySelector(".st").textContent = `${fmt(km[i])} ${t("km")} · ${t("sin")} ${sn[i].toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     cols.appendChild(d); cvs.push([d.querySelector("canvas"), i, pc]);
   });
-  setCmpOpen(true); cmpBtn.hidden = true; markCmp();
+  setCmpOpen(true); markCmp();
   requestAnimationFrame(() => {
     const ex = cvs.map(([, i]) => cmpExt(i)), A = Math.max(...ex.map(e => e.up)), B = Math.max(...ex.map(e => e.dn)), c0 = cvs[0][0].parentNode, W = c0.clientWidth, H = c0.clientHeight;
     const chordPx = Math.max(60, Math.min(0.9 * H / (1 + A + B), 0.9 * (W / 2) / Math.max(0.05, ...ex.map(e => e.x))));
@@ -1324,7 +1467,7 @@ function openCmp() {
     if (list.length > 1) cmpDumbbell(list);
   });
 }
-function updCmpBtn() { cmpBtn.hidden = opts.pinned.size < 1; cmpBtn.textContent = t("cmp"); if (opts.pinned.size < 1) setCmpOpen(false); }
+function updCmpBtn() { cmpBtn.hidden = opts.pinned.size < 2 && cmp.hidden; if (opts.pinned.size < 1) setCmpOpen(false); }
 (function () {
   const h = cmp.querySelector(".ch"); let d = null;
   h.addEventListener("pointerdown", e => { if (popW || e.target.closest("button")) return; const r = cmp.getBoundingClientRect(); d = { dx: e.clientX - r.left, dy: e.clientY - r.top }; h.setPointerCapture(e.pointerId); });
@@ -1334,7 +1477,7 @@ function updCmpBtn() { cmpBtn.hidden = opts.pinned.size < 1; cmpBtn.textContent 
 })();
 const markCmp = () => cmp.querySelectorAll("#cmpm button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === cmpMetric)));
 cmp.querySelectorAll("#cmpm button").forEach(b => b.addEventListener("click", () => { cmpMetric = +b.dataset.v; markCmp(); const l = [...opts.pinned].slice(0, 3); if (l.length > 1) cmpDumbbell(l); }));
-cmpBtn.addEventListener("click", () => { markCmp(); openCmp(); }); $c("cmpo").addEventListener("click", popOut); $c("cmpclr").addEventListener("click", () => { opts.pinned.clear(); renderPins(); kick(); }); $("cmpx").addEventListener("click", () => { setCmpOpen(false); updCmpBtn(); });
+cmpBtn.addEventListener("click", () => { if (!cmp.hidden) { setCmpOpen(false); updCmpBtn(); } else { markCmp(); openCmp(); } }); $c("cmpo").addEventListener("click", popOut); $c("cmpclr").addEventListener("click", () => { opts.pinned.clear(); renderPins(); kick(); }); $("cmpx").addEventListener("click", () => { setCmpOpen(false); updCmpBtn(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !cmp.hidden) { setCmpOpen(false); updCmpBtn(); } });
 window.addEventListener("resize", () => { if (!cmp.hidden) openCmp(); });
 
